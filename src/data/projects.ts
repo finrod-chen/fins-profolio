@@ -322,6 +322,7 @@ export const projects: Project[] = [
     tagline: "這個作品集本體：自製模板與部署流程。",
     description:
       "以 Vite + React 打造的作品集框架，介面建立在 Arc 元件庫上，響應式排版、淺色為主並支援深色模式，後續所有作品都會放上來。設計目標是在桌機與行動裝置上都能有乾淨、可閱讀的呈現。",
+    screenshot: "/og-image.png",
     year: "2026",
     role: "Design + Build",
     stack: ["Vite", "React", "TypeScript", "Arc", "CSS Modules"],
