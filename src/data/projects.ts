@@ -9,6 +9,33 @@ import type { Project } from "@/types";
  */
 export const projects: Project[] = [
   {
+    id: "it-threats",
+    title: "駭了沒",
+    tagline: "台灣上市櫃公司資安事件追蹤：每一筆重訊都附報導與查證連結。",
+    description:
+      "把台灣上市櫃公司在公開資訊觀測站發布的資安重大訊息整理成一張表，從 2026 年 8 月起依公告日期排序，目前收錄 76 筆、71 家公司。每一列標出事件類型（公司自身系統、委外平台或供應鏈、疑似待釐清、暗網宣稱未證實），並附上新聞報導與 MOPS、iThome 的查證捷徑，可以用關鍵字搜尋或依類型篩選。",
+    url: "https://it-threats.sryze.cc",
+    linkLabel: "前往 it-threats.sryze.cc（上市櫃資安事件追蹤）",
+    ogImage: "https://it-threats.sryze.cc/og-image.png",
+    year: "2026",
+    role: "Editorial + Build",
+    stack: ["靜態 HTML", "Vanilla JS", "JSON", "Cloudflare"],
+    category: "Editorial",
+    status: "live",
+    featured: true,
+    notes: [
+      { kind: "p", text: "上市櫃公司遇到資安事件要發重大訊息，但這些公告散在公開資訊觀測站裡，一家一家查，很難看出這幾個月到底發生了多少事、哪些其實是同一個委外平台出包。駭了沒把它們排成一張時間表，一眼看完。" },
+      { kind: "p", text: "整理時最在意的是不要說得比事實多。所以表格的每一列都分清楚：公告日不等於入侵日，母子公司分別公告不等於不同的攻擊，「遭未授權存取」不等於確認個資外洩，暗網上的販售宣稱在公司或主管機關證實前，只標成未證實、僅供追蹤。" },
+      { kind: "ul", items: [
+        "四種事件類型分開篩選：公司或子公司系統、委外平台與供應鏈、疑似待釐清、暗網宣稱",
+        "連結分兩種：綠勾是讀過且內容相符的報導，其餘只是方便回查的搜尋捷徑，不冒充已核對的來源",
+        "可以只看已有報導連結的事件，也能用公司名稱、代號或關鍵字搜尋",
+        "資料獨立成一份 JSON，頁面是一份靜態 HTML，新增一筆事件不用重新建置",
+      ]},
+      { kind: "p", text: "資料來源是公開資訊觀測站重大訊息、ICSDA 資安事件時間軸、iThome 與各公司公告，查證連結來自中央社、聯合新聞網、遠見、風傳媒、MoneyDJ 等公開報導。正式引用前，仍應回查 MOPS 的原始重大訊息。" },
+    ],
+  },
+  {
     id: "bob-checklist",
     title: "居家防災包檢點",
     tagline: "一項一項檢點：勾選、秤重、看到期日，不用登入。",
