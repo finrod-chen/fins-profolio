@@ -115,17 +115,22 @@
 }
 
 .thumbCol {
-  width: 9.5rem;
+  width: 13rem;
 }
 
 /* OG images are 1.91:1, so the thumb keeps that shape and crops nothing. */
-.thumb {
+.thumb,
+.thumbInline {
   display: block;
-  width: 8.5rem;
+  width: 12rem;
   aspect-ratio: 1.91 / 1;
   overflow: hidden;
   border: 1px solid var(--border-strong);
   background: var(--surface-muted);
+}
+
+.thumbInline {
+  display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -200,11 +205,9 @@
     display: none;
   }
 
-  .thumbCol {
-    width: 5.5rem;
-  }
-
-  .thumb {
-    width: 5rem;
+  .thumbInline {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--space-3);
   }
 }

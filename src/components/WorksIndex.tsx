@@ -67,7 +67,7 @@ export function WorksIndex({ projects }: { projects: Project[] }) {
           <thead>
             <tr>
               <th scope="col" className={`${styles.codeCol} ${styles.hideSm}`}>Code</th>
-              <th scope="col" className={styles.thumbCol}>
+              <th scope="col" className={`${styles.thumbCol} ${styles.hideSm}`}>
                 <span className="sr-only">預覽圖</span>
               </th>
               <th scope="col">作品 Work</th>
@@ -82,7 +82,7 @@ export function WorksIndex({ projects }: { projects: Project[] }) {
               return (
                 <tr key={project.id} className={styles.row}>
                   <td className={`${styles.code} ${styles.hideSm}`}>{code}</td>
-                  <td className={styles.thumbCol}>
+                  <td className={`${styles.thumbCol} ${styles.hideSm}`}>
                     {/* The title link below is the one in the tab order; this
                         is the same link as a bigger target for a tap. */}
                     <Link to={`/work/${project.id}`} className={styles.thumb} tabIndex={-1} aria-hidden="true">
@@ -90,6 +90,11 @@ export function WorksIndex({ projects }: { projects: Project[] }) {
                     </Link>
                   </td>
                   <td>
+                    {/* On a phone the cover moves here, the full width of the
+                        column, since a side thumbnail is too small to read. */}
+                    <Link to={`/work/${project.id}`} className={styles.thumbInline} tabIndex={-1} aria-hidden="true">
+                      <WorkCover project={project} size="thumb" />
+                    </Link>
                     <Link to={`/work/${project.id}`} className={styles.title}>
                       {project.title}
                     </Link>
