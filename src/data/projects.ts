@@ -1,6 +1,19 @@
 import type { Project } from "@/types";
 
 /**
+ * The 駭了沒 entry's count sentence, from the counts fetched at build time
+ * (see scripts/fetch-it-threats.mjs). The date is put together by hand, not
+ * with Intl, so Node and the browser can never format it differently.
+ */
+function itThreatsCount(): string {
+  const stats = __IT_THREATS_STATS__;
+  if (!stats) return "持續收錄中。";
+  const [y, m, d] = stats.updated?.split("-").map(Number) ?? [];
+  const asOf = y ? `（資料更新至 ${y} 年 ${m} 月 ${d} 日）` : "";
+  return `目前收錄 ${stats.incidents} 筆、${stats.companies} 家公司${asOf}。`;
+}
+
+/**
  * The works, newest first. Each entry drives both its card on the home page
  * and its own detail route at /work/<id>.
  *
@@ -13,7 +26,7 @@ export const projects: Project[] = [
     title: "駭了沒",
     tagline: "台灣上市櫃公司資安事件追蹤：每一筆重訊都附報導與查證連結。",
     description:
-      "把台灣上市櫃公司在公開資訊觀測站發布的資安重大訊息整理成一張表，從 2026 年 8 月起依公告日期排序，目前收錄 76 筆、71 家公司。每一列標出事件類型（公司自身系統、委外平台或供應鏈、疑似待釐清、暗網宣稱未證實），並附上新聞報導與 MOPS、iThome 的查證捷徑，可以用關鍵字搜尋或依類型篩選。",
+      `把台灣上市櫃公司在公開資訊觀測站發布的資安重大訊息整理成一張表，從 2026 年 8 月起依公告日期排序，${itThreatsCount()}每一列標出事件類型（公司自身系統、委外平台或供應鏈、疑似待釐清、暗網宣稱未證實），並附上新聞報導與 MOPS、iThome 的查證捷徑，可以用關鍵字搜尋或依類型篩選。`,
     url: "https://it-threats.sryze.cc",
     linkLabel: "前往 it-threats.sryze.cc（上市櫃資安事件追蹤）",
     ogImage: "https://it-threats.sryze.cc/og-image.png",

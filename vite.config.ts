@@ -1,7 +1,19 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
+import { readFileSync } from 'node:fs'
 import { markdownMeta } from './src/plugins/markdown-meta'
+
+// Counts from the 駭了沒 data file, written by scripts/fetch-it-threats.mjs at
+// the start of `npm run build`. null when that step failed or did not run
+// (as in `npm run dev`), and the card then uses wording without numbers.
+function itThreatsStats(): unknown {
+  try {
+    return JSON.parse(readFileSync(path.resolve(__dirname, '.cache/it-threats-stats.json'), 'utf8'))
+  } catch {
+    return null
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -11,6 +23,7 @@ export default defineConfig({
     // prerendered page and the browser can never disagree (as they could
     // with new Date() around New Year).
     __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+    __IT_THREATS_STATS__: JSON.stringify(itThreatsStats()),
   },
   resolve: {
     alias: {

@@ -64,6 +64,10 @@ Vite + React + React Router 的個人作品集，介面建立在 [Arc](https://u
 - 好物資料由 n8n 工作流程「酷澎好物清單 → fins-profolio」每天 8:00（台北）寫回 `src/data/recommends.json`，
   所以 main 每天會有一個 `chore(recommends)` commit。頁面上的價格時間戳用手動組字串，
   不要改回 `Intl.DateTimeFormat`（Node 與瀏覽器的 ICU 在日期和時間之間放的空白不同，會造成 hydration 錯誤）。
+- 作品「駭了沒」的筆數與公司數不寫死：`npm run build` 第一步 `scripts/fetch-it-threats.mjs` 讀
+  `https://it-threats.sryze.cc/data.json`，寫到 `.cache/it-threats-stats.json`（不進版控），
+  `vite.config.ts` 再以 `__IT_THREATS_STATS__` 帶進 `src/data/projects.ts`。抓不到時 build 照樣成功，
+  說明改用不帶數字的「持續收錄中」。數字跟著每天 8:00 的部署更新。
 - 社群連結（關於頁的 logo）資料在 `src/data/socials.ts`，路徑取自 Simple Icons（CC0）。
 
 ## 一定要做

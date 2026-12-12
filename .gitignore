@@ -18,6 +18,7 @@ dist-ssr
 .dev.err.log
 
 # Tooling scratch (not source)
+.cache/
 .wrangler/
 .hermes/
 .claude/
