@@ -22,6 +22,61 @@ function itThreatsCount(): string {
  */
 export const projects: Project[] = [
   {
+    id: "buywithwhy",
+    title: "敗有理",
+    tagline: "「買之前，先搞懂。」：先弄清楚要確認什麼，再決定買不買。",
+    description:
+      "Buy With Why 是一個買前查證型的選購指南網站：依食品、3C、家居、玩具等品類，整理每類商品下單前該先看的規格、成分、尺寸與使用情境，再搭配選購指南與比較頁（例如濾掛咖啡和即溶咖啡、USB-C 線材的瓦數與速度）。商品卡只寫查得到的事，不知道的規格、變體、價格與庫存一律不公開，導購連結的聯盟關係也寫在站上。",
+    url: "https://buywithwhy.com",
+    linkLabel: "前往 buywithwhy.com（買前選購指南）",
+    repoUrl: "https://github.com/finrod-chen/fins-mart",
+    ogImage: "https://buywithwhy.com/brand/og-image.jpg",
+    year: "2026",
+    role: "Editorial + Build",
+    stack: ["Astro", "Cloudflare Workers", "Workers Analytics Engine", "n8n", "Coupang Partners API"],
+    category: "Editorial",
+    status: "live",
+    featured: true,
+    notes: [
+      { kind: "p", text: "網路上的「推薦清單」大多直接告訴你買哪一個，卻很少說清楚為什麼。敗有理想反過來做：先告訴讀者這類東西下單前要確認哪幾件事，例如燕麥片看標示的哪一行、桌夾要量多厚的桌板、充電器要支援哪一種快充協定，讀者自己就能判斷手上那一件合不合用。" },
+      { kind: "p", text: "選品原則寫在站上的「選品方法」：先確認型號、變體、規格來源與推廣資格，再依買家需求評估，沒有實際用過的東西不說是實測。每張商品卡固定寫「適合誰」和「不適合誰」，資料檔在建置時逐筆驗證，缺欄位或連結不合規就直接讓建置失敗。" },
+      { kind: "ul", items: [
+        "Astro 靜態輸出，部署在 Cloudflare Workers；只有導購點擊與專題頁經過 Worker，其餘都是靜態檔",
+        "導購點擊送到自己的端點，記進 Workers Analytics Engine，只收同站來源的請求",
+        "商品來源是 n8n 工作流程：從酷澎 API 採集候選、交給 AI 補使用情境與選購提醒，再自動開 GitHub PR，合併後才上線",
+        "預覽頁與未啟用索引的建置一律 noindex，只有正式分支會出現在搜尋結果",
+      ]},
+    ],
+  },
+  {
+    id: "deal-radar",
+    title: "全球好康情報中心",
+    tagline: "GLOBAL DEAL RADAR：盯官方頁面的優惠雷達，不編造優惠。",
+    description:
+      "7×24 運作的全球優惠情報看板，收 AI 工具、VPS 與雲端服務、海外銀行與卡片、Crypto、軟體與數位服務等免費額度與折扣。系統定時掃描一份只收官方頁面的監控清單，偵測頁面變更、去除重複、把過期活動自動歸檔，再重建看板。每一條都標明狀態：人工放行才算「已核實」，程式比對過原文的是「AI 預審通過」，其餘一律「待核實」。",
+    url: "https://deals.calcnest.tw",
+    linkLabel: "前往 deals.calcnest.tw（全球優惠看板）",
+    repoUrl: "https://github.com/finrod-chen/global-banefits",
+    ogImage: "https://deals.calcnest.tw/og.png",
+    year: "2026",
+    role: "Design + Build",
+    stack: ["Cloudflare Workers", "GitHub Actions", "Node.js", "LLM", "JSON"],
+    category: "Tool",
+    status: "live",
+    featured: true,
+    notes: [
+      { kind: "p", text: "優惠情報最常見的問題不是太少，是太多而且真假難辨：轉貼的數字沒有出處，活動早就結束了還在流傳。這個看板的原則只有一條：不編造優惠。條目只來自官方頁面或可信來源，查不到官方數字的地方留空，不硬填。" },
+      { kind: "p", text: "AI 只負責起草，不負責下結論。掃描發現頁面變更後，LLM 會擷取成草稿，並為每個論點附上頁面原文引文；程式再逐字比對引文是否真的出現在頁面上，同時檢查數字、連結網域與截止日，全部通過才標成「AI 預審通過」。要變成「已核實」，一定要有人看過並放行。" },
+      { kind: "ul", items: [
+        "資料只有一份：repo 裡的 JSON 是唯一事實來源，看板與 API 都讀它",
+        "掃描跑在 GitHub Actions，由 Cloudflare Worker 的排程每 2 小時觸發，GitHub 自己的排程只留作備援",
+        "Worker 只負責讀資料畫看板，不存資料；讀不到 GitHub 時沿用上一份並在頁尾標示",
+        "分成今日最新、高價值排行、即將截止、已結束檔案等看板，可依價值、截止日或核實時間排序",
+      ]},
+      { kind: "p", text: "看板上的估算價值大多是推算，頁面上也這樣標示。真的要申請之前，仍應回到每一條附上的官方頁面確認條件。" },
+    ],
+  },
+  {
     id: "it-threats",
     title: "駭了沒",
     tagline: "台灣上市櫃公司資安事件追蹤：每一筆重訊都附報導與查證連結。",
