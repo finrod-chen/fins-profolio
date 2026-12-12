@@ -153,9 +153,9 @@ export function HomePage() {
                       </div>
                     </>
                   ) : (
-                    <div className={styles.readout}>
+                    <div className={`${styles.readout} ${styles.readoutWide}`}>
                       <p className={styles.readoutLabel}>Status 狀態</p>
-                      <p className={styles.readoutValue}>持續收錄中</p>
+                      <p className={styles.readoutText}>持續收錄中</p>
                     </div>
                   )}
                   <p className={`mono ${styles.readoutNote}`}>

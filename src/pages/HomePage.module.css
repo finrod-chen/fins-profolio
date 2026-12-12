@@ -277,6 +277,19 @@
   color: var(--alert);
 }
 
+/* When the build could not read the counts: one panel across, in words. */
+.readoutWide {
+  grid-column: 1 / -1;
+}
+
+.readoutText {
+  margin-top: var(--space-2);
+  font-family: var(--font-serif-tc);
+  font-size: var(--text-2xl);
+  font-weight: 900;
+  color: var(--accent);
+}
+
 .readoutNote {
   grid-column: 1 / -1;
   font-size: var(--text-xs);

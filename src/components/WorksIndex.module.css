@@ -17,19 +17,23 @@
   letter-spacing: .04em;
 }
 
+/* Buttons sit on an orange ground with 1px gaps, so the rules between them
+   stay whole when the row wraps on a phone. */
 .filters {
   display: flex;
   flex-wrap: wrap;
+  gap: 1px;
   margin-left: auto;
   border: 1px solid var(--accent);
+  background: var(--accent);
 }
 
 .filter {
+  flex: 1 0 auto;
   min-height: 44px;
   padding: 0 var(--space-4);
   border: 0;
-  border-right: 1px solid var(--accent);
-  background: transparent;
+  background: var(--surface);
   color: var(--accent);
   font-family: var(--font-condensed);
   font-size: var(--text-sm);
@@ -37,10 +41,6 @@
   letter-spacing: .1em;
   text-transform: uppercase;
   cursor: pointer;
-}
-
-.filter:last-child {
-  border-right: 0;
 }
 
 .filter[aria-pressed="true"] {
