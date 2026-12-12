@@ -114,6 +114,26 @@
   color: var(--accent);
 }
 
+.thumbCol {
+  width: 9.5rem;
+}
+
+/* OG images are 1.91:1, so the thumb keeps that shape and crops nothing. */
+.thumb {
+  display: block;
+  width: 8.5rem;
+  aspect-ratio: 1.91 / 1;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .thumb {
+    border-color: var(--accent);
+  }
+}
+
 .title {
   font-family: var(--font-body);
   font-size: var(--text-lg);
@@ -180,8 +200,11 @@
     display: none;
   }
 
-  .codeCol,
-  .code {
-    width: 4rem;
+  .thumbCol {
+    width: 5.5rem;
+  }
+
+  .thumb {
+    width: 5rem;
   }
 }

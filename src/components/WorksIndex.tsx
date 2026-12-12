@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types";
 import { categories } from "@/data/projects";
+import { WorkCover } from "@/components/WorkCover";
 import styles from "./WorksIndex.module.css";
 
 const statusText: Record<Project["status"], { zh: string; en: string }> = {
@@ -65,7 +66,10 @@ export function WorksIndex({ projects }: { projects: Project[] }) {
         <table className={styles.table}>
           <thead>
             <tr>
-              <th scope="col" className={styles.codeCol}>Code</th>
+              <th scope="col" className={`${styles.codeCol} ${styles.hideSm}`}>Code</th>
+              <th scope="col" className={styles.thumbCol}>
+                <span className="sr-only">預覽圖</span>
+              </th>
               <th scope="col">作品 Work</th>
               <th scope="col" className={styles.hideSm}>類別</th>
               <th scope="col" className={styles.hideSm}>年份</th>
@@ -77,7 +81,14 @@ export function WorksIndex({ projects }: { projects: Project[] }) {
               const status = statusText[project.status];
               return (
                 <tr key={project.id} className={styles.row}>
-                  <td className={styles.code}>{code}</td>
+                  <td className={`${styles.code} ${styles.hideSm}`}>{code}</td>
+                  <td className={styles.thumbCol}>
+                    {/* The title link below is the one in the tab order; this
+                        is the same link as a bigger target for a tap. */}
+                    <Link to={`/work/${project.id}`} className={styles.thumb} tabIndex={-1} aria-hidden="true">
+                      <WorkCover project={project} size="thumb" />
+                    </Link>
+                  </td>
                   <td>
                     <Link to={`/work/${project.id}`} className={styles.title}>
                       {project.title}
