@@ -1,24 +1,41 @@
-/* ---------- Hero: big pixel type, nothing beside it ---------- */
+/* ---------- Hero: centered, 中文 serif over a glowing condensed line ---------- */
 
 .hero {
-  padding-block: clamp(56px, 10vw, 136px) clamp(48px, 8vw, 96px);
-}
-
-.heroText {
   display: grid;
+  justify-items: center;
   gap: var(--space-6);
-  max-width: 64rem;
-  min-width: 0;
+  padding-block: clamp(56px, 9vw, 120px) clamp(40px, 6vw, 72px);
+  text-align: center;
 }
 
 .heroTitle {
-  font-size: clamp(2.5rem, 7.4vw, 6rem);
-  line-height: 1.02;
+  display: grid;
+  gap: .12em;
+  font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+  line-height: 1.04;
+}
+
+.heroDay {
+  font-family: var(--font-serif-tc);
+  font-weight: 900;
+  color: var(--foreground);
+}
+
+/* Latin "side project" takes the condensed caps, 中文 falls to the serif. */
+.heroNight {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-shadow: 0 0 18px rgb(240 135 36 / .5);
 }
 
 .heroLede {
-  max-width: 36rem;
-  font-size: var(--text-lg);
+  max-width: 40rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: 1.8;
   color: var(--text-secondary);
 }
 
@@ -28,22 +45,69 @@
   gap: var(--space-3);
 }
 
-.heroMeta {
-  max-width: 36rem;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border);
-  font-size: var(--text-xs);
+.hero .actions {
+  justify-content: center;
+}
+
+/* ---------- Status board: a titled panel of four readouts ---------- */
+
+.board {
+  border: 1px solid var(--border-strong);
+}
+
+.boardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.boardTitle {
+  font-family: var(--font-serif-tc);
+  font-size: var(--text-2xl);
+  font-weight: 900;
   letter-spacing: .04em;
+  color: var(--accent);
+}
+
+.boardUnit {
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.boardBuild {
+  margin-left: auto;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
-/* ---------- Numbers: one ruled strip, four cells ---------- */
+.blink {
+  color: var(--alert);
+  animation: blink 1.2s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: .2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
+}
 
 .stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  gap: 1px;
+  background: var(--border);
 }
 
 @media (min-width: 960px) {
@@ -56,73 +120,235 @@
   display: grid;
   gap: var(--space-2);
   align-content: start;
-  padding: var(--space-6) var(--space-5) var(--space-6) 0;
+  padding: var(--space-5) var(--space-4);
   min-width: 0;
-}
-
-.stat + .stat {
-  padding-left: var(--space-5);
-  border-left: 1px solid var(--border);
-}
-
-@media (max-width: 959px) {
-  .stat:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .stat:nth-child(n + 3) {
-    border-top: 1px solid var(--border);
-  }
+  background: var(--surface);
 }
 
 .statLabel {
-  font-size: var(--text-xs);
-  letter-spacing: .04em;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-condensed);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
+}
+
+.statZh {
+  font-family: var(--font-serif-tc);
+  letter-spacing: .04em;
+  color: var(--accent);
 }
 
 .statValue {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-family: var(--font-condensed);
+  font-size: clamp(2.75rem, 5vw, 3.5rem);
+  font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+
+.stat[data-tone="ok"] .statValue {
+  color: var(--ok);
+}
+
+.stat[data-tone="accent"] .statValue {
+  color: var(--accent);
+}
+
+.stat[data-tone="info"] .statValue {
+  color: var(--info);
 }
 
 .statUnit {
   margin-left: var(--space-1);
+  font-family: var(--font-body);
   font-size: var(--text-lg);
-  color: var(--text-secondary);
+  font-weight: 400;
 }
 
 .statNote {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* The tools strip runs the full width of the page, under the board. */
+.ticker {
+  position: relative;
+  margin-block: clamp(32px, 5vw, 56px);
+}
+
+/* ---------- Featured work: the one alarm panel ---------- */
+
+.featured {
+  border: 2px solid var(--alert);
+  background: var(--surface);
+}
+
+.featuredBody {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.featuredText {
+  display: grid;
+  flex: 1 1 22rem;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.featuredTags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.alertTag {
+  padding: 4px 10px;
+  background: var(--alert-fill);
+  color: var(--foreground);
+  font-family: var(--font-condensed);
   font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.liveTag {
+  font-size: var(--text-xs);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ok);
+}
+
+.featuredTitle {
+  font-family: var(--font-serif-tc);
+  font-size: clamp(2.5rem, 5vw, 3.25rem);
+  font-weight: 900;
+}
+
+.featuredTagline {
+  max-width: 34rem;
+  line-height: 1.8;
   color: var(--text-secondary);
 }
 
-/* ---------- Contact ---------- */
+.readouts {
+  display: grid;
+  flex: 1 1 18rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.readout {
+  padding: var(--space-4);
+  border: 1px solid var(--border-strong);
+}
+
+.readoutLabel {
+  font-family: var(--font-condensed);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.readoutValue {
+  margin-top: var(--space-1);
+  font-family: var(--font-condensed);
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.readoutValue[data-tone="alert"] {
+  color: var(--alert);
+}
+
+.readoutNote {
+  grid-column: 1 / -1;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ---------- Contact: an incoming-signal panel ---------- */
 
 .contact {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-6);
-  justify-items: start;
-  border-top: 1px solid var(--border);
+  padding: clamp(20px, 3vw, 32px);
+  border: 2px solid var(--alert);
+  background: var(--surface);
+}
+
+.contactText {
+  display: grid;
+  flex: 1 1 26rem;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .contactTitle {
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  line-height: 1.02;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  line-height: 1.1;
+}
+
+.contactZh {
+  font-family: var(--font-serif-tc);
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 900;
+}
+
+.contactEn {
+  font-family: var(--font-condensed);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--alert);
 }
 
 .contactLede {
   max-width: 36rem;
-  font-size: var(--text-lg);
+  line-height: 1.8;
   color: var(--text-secondary);
 }
 
-/* The tools strip runs the full width of the page, under the numbers. */
-.ticker {
-  position: relative;
-  margin-top: clamp(32px, 5vw, 56px);
+/* The page's one red button: sending mail is the alarm worth raising. */
+.alarmButton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 var(--space-5);
+  background: var(--alert-fill);
+  box-shadow: var(--alert-glow);
+  color: var(--foreground);
+  font-family: var(--font-condensed);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .alarmButton:hover {
+    background: var(--alert);
+  }
 }
