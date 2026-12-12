@@ -23,35 +23,44 @@ Vite + React + React Router 的個人作品集，介面建立在 [Arc](https://u
 - Logo 的唯一來源是 `finrod-logo-pack/`（原始 PNG 和描好的 SVG，填色用 `currentColor`）。
   `BrandMark.tsx` 以 `?raw` 讀 SVG；`scripts/generate-og.mjs` 也讀它們產生 `public/og-image.png`
   （換 logo 後要重跑）；`public/logos/favicon.svg` 要手動更新。
-- 像素字：英文用 Geist Pixel Square（`public/fonts`），中文用縫合像素字型（Fusion Pixel 12px TC，
-  `@fontsource` 套件）。build 時 `scripts/prerender.mjs` 收集所有 h1、h2 與 `data-pixel` 元素的字，
-  裁成 `dist/fonts/pixel-tc.woff2`。`public/fonts/pixel-tc.woff2` 只是開發時的備用檔。
+- 字型（2026-12 改版後）：大標英文用 Barlow Condensed、中文用 Noto Serif TC（明朝體），標籤與數字用
+  Share Tech Mono，內文 Geist ＋ Noto Sans TC，程式碼 Geist Mono，全部由 `index.html` 的 Google Fonts
+  連結載入（Noto Serif TC 由 Google 依 unicode-range 切片，頁面只下載用到的字）。
+- 舊的像素字（Geist Pixel、Fusion Pixel）網站已不再使用，但 `@font-face` 還留著給
+  `scripts/generate-og.mjs` 畫 OG 圖；`scripts/prerender.mjs` 仍會裁出 `dist/fonts/pixel-tc.woff2`。
+  之後換掉 OG 圖時可以一起移除這條像素字流程與 `@fontsource/fusion-pixel-12px-proportional-tc` 套件。
 - `npm run build` 會預先渲染：`src/entry-server.tsx` 列出所有路由，`scripts/prerender.mjs`
   在 Node 裡渲染成 `dist/<path>.html`，並產生 `sitemap.xml`、`robots.txt`。新增路由要記得加進
   `routes`。元件的第一次 render 必須能在 Node 跑（不碰 `window`），否則 build 會失敗。
 
 ---
 
-# Design rules (2026-11 改版，參考 giga.ai)
+# Design rules (2026-12 改版：警示面板風)
 
-這份取代原本的 Arc 設計禁令。Arc 仍是元件庫，但外觀由本專案決定。
+這份取代 2026-11 的 giga.ai 風格規則。Arc 仍是元件庫，但外觀由本專案決定。
+視覺參考是控制室、警示儀表板的氛圍（原創），不放任何動畫作品的商標、角色、標誌或劇中用語。
 
 ## 風格
 
-1. 只有深色。背景純黑，`index.html` 固定 `data-theme="dark"`，沒有主題切換。
-2. 主色是橘色 `--accent`，只用在主要動作、目前位置、編號與狀態小點。一個畫面一個實心橘色按鈕。
-3. 大標題（h1、h2，約 36px 以上）用像素字 `--font-display`；內文用 Geist `--font-body`；
-   小標、編號、按鈕文字用 Geist Mono `--font-mono`。像素字在 24px 以下會糊，小字不要用。
-4. 區塊標題上方可以放等寬小標：`<p className="label">Works</p>`，英文大寫、前面有橘色小方塊。
-5. 細線系統：1px `--border` 細框、小圓角（`--radius-*` 已調小）、全頁背景的直線欄格（`.gridlines`）。
-6. 編號用兩位數等寬字（01、02），步驟類內容可以隨捲動亮起（參考 `ProcessSteps`）。
-7. 漸層、光暈不是禁止，但目前不用；要加請先確認效果。
+1. 只有深色。底色近黑 `--background`（#060405），`index.html` 固定 `data-theme="dark"`，沒有主題切換。
+2. 色彩分工：橘色 `--accent` 是主色（框線、標題列、主要按鈕、編號）；紅色 `--alert` 只給警示面板與
+   一個畫面最多一個紅色按鈕（填色用 `--alert-fill`，米白字才夠對比）；綠色 `--ok` 表示上線、正常、終端機；
+   藍色 `--info` 只當中性數值；`--hazard` 是黃黑警示斜紋（`.hazard`）。
+3. 字型分工：英文大標用窄體大寫 `--font-condensed`，中文大標用明朝體 `--font-serif-tc`
+   （`--font-display` 是兩者疊在一起的字型堆疊，中英混排會各自落到對的字）；
+   標籤、數字、狀態用等寬 `--font-mono`；內文用 `--font-body`。
+4. 面板語彙：方角（`--radius-*` 幾乎為 0）、1px 橘色框線、標題列寫成「ENGLISH // 中文」（`.panel-title`），
+   數值卡用大號窄體數字配小字說明。區塊標題上方可放 `.label`（等寬大寫，前面是紅色小方塊）。
+5. 主要按鈕橘色實心帶光暈（`CtaLink kind="primary"`），次要按鈕是橘框橘字。一個畫面一個實心橘色按鈕。
+   頁首左上角的橘色 logo（`BrandMark`）照舊。
+6. 全頁掃描線 `.scanlines`（`App.tsx`）：靜態、不擋點擊；頁尾的 `FxSwitch` 可關，選擇存在 localStorage，
+   `index.html` 在第一次繪製前套用；減少動態時不顯示。
+7. 編號用兩位數（01、02、F-01），步驟類內容像檢核表一樣隨捲動亮起（參考 `ProcessSteps`）。
 8. 動畫可以多，但都是一次性或由使用者觸發：
-   - `ScrambleText`：像素標題從亂碼定格（開頁或 `onView` 捲到時跑一次）。亂碼只取自同一段文字的字，
-     才不會超出裁過的像素字型。
+   - `ScrambleText`：標題從亂碼定格（開頁或 `onView` 捲到時跑一次）。亂碼只取自同一段文字的字。
    - `Reveal`：區塊捲進畫面時浮入一次（`index.html` 加的 `js` class 決定要不要先藏起來）。
-   - `WorkDeck`：作品的橫向疊卡，寬度切換動畫；收起的卡片是 `inert`，但連結都在 HTML 裡。
-   - `StackTicker`：唯一的循環動畫，滑鼠移上去會暫停。
+   - `WorksIndex`：首頁作品表格，分類按鈕篩選；第一次 render 顯示全部，所有作品連結都在 HTML 裡。
+   - `StackTicker`：循環動畫，滑鼠移上去會暫停；首頁管制盤的「■」閃爍是另一個小循環（減少動態時停）。
    - 文章頁另有一套「終端機、打字機」語彙，不用首頁的亂碼：`TypeText`（標題逐字打出，方塊游標閃幾下後消失；
      未打出的字只是透明，版面不跳）、`ReadingProgress`（頂端橘色閱讀進度線）、內文的 h2／h3、圖片、
      程式碼區塊捲到時以 `steps()` 一格一格刷出（`Markdown.tsx` 加 `data-inview`，樣式在 `global.css`）、
@@ -67,7 +76,8 @@ Vite + React + React Router 的個人作品集，介面建立在 [Arc](https://u
 - 作品「駭了沒」的筆數與公司數不寫死：`npm run build` 第一步 `scripts/fetch-it-threats.mjs` 讀
   `https://it-threats.sryze.cc/data.json`，寫到 `.cache/it-threats-stats.json`（不進版控），
   `vite.config.ts` 再以 `__IT_THREATS_STATS__` 帶進 `src/data/projects.ts`。抓不到時 build 照樣成功，
-  說明改用不帶數字的「持續收錄中」。數字跟著每天 8:00 的部署更新。
+  說明改用不帶數字的「持續收錄中」。數字跟著每天 8:00 的部署更新。首頁的主打作品面板也讀同一份
+  `__IT_THREATS_STATS__` 顯示筆數與公司數，抓不到時顯示「持續收錄中」。
 - 社群連結（關於頁的 logo）資料在 `src/data/socials.ts`，路徑取自 Simple Icons（CC0）。
 
 ## 一定要做
@@ -77,4 +87,5 @@ Vite + React + React Router 的個人作品集，介面建立在 [Arc](https://u
 2. 每個動畫都有 `prefers-reduced-motion` 的版本；動畫只動 transform 與 opacity。
 3. 觸控目標至少 44px；檢查 390、768、1024、1440px，不能有橫向捲動。
 4. 鍵盤焦點用 `foundation.css` 的 `:focus-visible`，不要自己做 focus ring。
+   文字對比至少 4.5:1：紅色只拿來做大字或填色（填色用 `--alert-fill`），小字不要用 `--alert`。
 5. 文案不用破折號（em dash），改用句號、逗號、冒號或括號。
