@@ -46,7 +46,7 @@ export const projects: Project[] = [
         "電腦：滑鼠點放、右鍵收回，方向鍵或 WASD 選方向，空白鍵開始與停止，R 回到佈置，1、2、3 切換速度，M 靜音",
         "介面可切換繁體中文與英文，有獨立的靜音按鈕與玩法說明",
       ]},
-      { kind: "p", text: "玩法的原型是 SEGA 在 1999 年於 Dreamcast 推出的益智遊戲 ChuChu Rocket!：放箭頭引導老鼠進火箭，同時躲開貓。" },
+      { kind: "p", text: "這款遊戲復刻 SEGA 在 1999 年於 Dreamcast 推出的益智遊戲 ChuChu Rocket! 的玩法：放箭頭引導老鼠進火箭，同時躲開貓。" },
     ],
   },
   {
