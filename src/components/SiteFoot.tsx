@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { SiteFooter, type SiteFooterLink } from "@/components/arc/blocks/site-footer/site-footer";
 import { BrandMark } from "@/components/BrandMark";
 import { SocialLinks } from "@/components/SocialLinks";
+import { FxSwitch } from "@/components/FxSwitch";
 import { useClientNav } from "@/lib/client-nav";
 import styles from "./SiteFoot.module.css";
 
@@ -82,6 +83,7 @@ export function SiteFoot() {
             接受新合作
           </span>
           <SocialLinks size="sm" />
+          <FxSwitch />
         </div>
       </div>
     </footer>

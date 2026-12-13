@@ -1,14 +1,16 @@
 /* ============================================================
    Global stylesheet: Arc foundation, then the site's own look.
-   The site is dark only: black ground, thin rules, an orange accent,
-   pixel faces for display type and a mono face for labels.
+   The site is dark only, styled as a hazard control panel: near-black
+   ground, orange rules and accent, alarm red, condensed caps over a Ming
+   serif for display type, and a technical mono for labels.
    Arc components keep their CSS modules; theme.css restyles them.
    ============================================================ */
 @import "../components/arc/foundation.css";
 @import "./theme.css";
 
-/* Display faces. Geist Pixel carries Latin; Fusion Pixel carries 中文, and the
-   build (scripts/prerender.mjs) cuts it down to the characters headings use. */
+/* The earlier pixel display faces. Nothing on the site sets them since the
+   2026-12 redesign (so browsers never fetch them); they stay declared for
+   scripts/generate-og.mjs, which still draws the OG card with them. */
 @font-face {
   font-family: "Geist Pixel";
   src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
@@ -29,41 +31,57 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
+  /* Hazard-panel look (2026-12): condensed caps for Latin display type,
+     a Ming-style serif for 中文 display type, a technical mono for labels. */
   --font-pixel: "Geist Pixel", "Fusion Pixel TC", "Geist Mono", monospace;
-  --font-mono: "Geist Mono", "Noto Sans TC", ui-monospace, Menlo, Consolas, monospace;
+  --font-condensed: "Barlow Condensed", "Noto Serif TC", "Songti TC", serif;
+  --font-serif-tc: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-mono: "Share Tech Mono", "Noto Sans TC", ui-monospace, Menlo, Consolas, monospace;
   --font-text: "Geist", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-display: var(--font-pixel);
+  --font-display: var(--font-condensed);
   --font-body: var(--font-text);
-  --font-code: var(--font-mono);
+  --font-code: "Geist Mono", "Noto Sans TC", ui-monospace, Menlo, Consolas, monospace;
 
-  --background: oklch(0% 0 0);
-  --surface: oklch(9% 0 0);
-  --surface-raised: oklch(13% 0 0);
-  --surface-muted: oklch(14% 0 0);
-  --foreground: oklch(96% 0 0);
-  --text-secondary: oklch(74% 0 0);
-  --text-muted: oklch(56% 0 0);
-  --border: oklch(100% 0 0 / .13);
-  --border-subtle: oklch(100% 0 0 / .07);
-  --border-strong: oklch(100% 0 0 / .26);
+  --background: #060405;
+  --surface: #0b0607;
+  --surface-raised: #120a09;
+  --surface-muted: #170e0b;
+  --foreground: #f4e8dc;
+  --text-secondary: #c9bcaf;
+  --text-muted: #998c80;
+  --border: rgb(240 135 36 / .34);
+  --border-subtle: rgb(240 135 36 / .16);
+  --border-strong: rgb(240 135 36 / .62);
   /* The grid of thin vertical rules behind every page. */
-  --grid-line: oklch(100% 0 0 / .055);
+  --grid-line: rgb(240 135 36 / .05);
 
-  --accent: oklch(66% .2 42);
-  --accent-strong: oklch(74% .17 50);
-  --accent-subtle: oklch(66% .2 42 / .16);
-  --accent-foreground: oklch(100% 0 0);
+  --accent: #f08724;
+  --accent-strong: #ffa040;
+  --accent-subtle: rgb(240 135 36 / .16);
+  --accent-foreground: #060405;
+  --accent-glow: 0 0 12px rgb(240 135 36 / .42);
 
-  /* Small, square-ish corners instead of Arc's soft ones. */
-  --radius-control: .5rem;
-  --radius-panel: .75rem;
-  --radius-surface: .875rem;
+  /* Status colors: alert for warnings and the one alarm surface per page,
+     ok for running or live, info for neutral readings, hazard for stripes. */
+  --alert: #e31c18;
+  /* A deeper red for filled surfaces, so cream text on it reads at 4.5:1. */
+  --alert-fill: #c41510;
+  --alert-glow: 0 0 14px rgb(227 28 24 / .5);
+  --ok: #55f0b1;
+  --info: #6fb0ff;
+  --hazard: #f0a324;
+  --hazard-dark: #2a1a08;
 
-  --tracking-display: 0;
-  --leading-display: 1.08;
+  /* Square corners: instrument panels, not cards. */
+  --radius-control: 0px;
+  --radius-panel: 2px;
+  --radius-surface: 2px;
+
+  --tracking-display: .02em;
+  --leading-display: 1.06;
 
   /* One page container for the whole site (composition: never a second one). */
-  --page-width: 1120px;
+  --page-width: 1200px;
   --page-gutter: clamp(16px, 4vw, 32px);
   --reading-width: 68ch;
 }
@@ -375,16 +393,16 @@ a {
   }
 }
 
-/* Display type is pixel type: no negative tracking, and weight stays 400
-   because the pixel faces have one weight. */
+/* Display type: condensed caps for Latin, the serif for 中文 (the stack
+   falls through to it for every CJK character). */
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0;
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
 }
 
-/* A mono label above a heading, led by a small accent square. */
+/* A mono label above a heading, led by a small alarm-red square. */
 .label {
   display: inline-flex;
   align-items: center;
@@ -392,9 +410,9 @@ h2 {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 400;
-  letter-spacing: .06em;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--foreground);
+  color: var(--accent);
 }
 
 .label::before {
@@ -402,7 +420,54 @@ h2 {
   width: .5rem;
   height: .5rem;
   flex: none;
-  background: var(--accent);
+  background: var(--alert);
+}
+
+/* Faint horizontal scan lines over the whole page, like a monitor. Static,
+   decorative and click-through; the footer's FX switch turns them off
+   (data-fx="off" on <html>), and they stay off under reduced motion. */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(0 0 0 / .26) 0px,
+    rgb(0 0 0 / .26) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+:root[data-fx="off"] .scanlines {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanlines {
+    display: none;
+  }
+}
+
+/* Black and amber warning stripes, used as a band on alarm panels. */
+.hazard {
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--hazard) 0 12px,
+    var(--hazard-dark) 12px 24px
+  );
+}
+
+/* A panel's title bar: "ENGLISH // 中文" in condensed caps. */
+.panel-title {
+  font-family: var(--font-condensed);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 /* Numbers that sit in a row of mono metadata. */

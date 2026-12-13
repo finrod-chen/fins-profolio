@@ -1,0 +1,33 @@
+.fx {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-condensed);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: .12em;
+  cursor: pointer;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--text-muted);
+}
+
+.dot[data-on] {
+  background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx:hover {
+    border-color: var(--accent);
+    background: var(--accent-subtle);
+  }
+}

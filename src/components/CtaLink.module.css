@@ -5,11 +5,12 @@
   justify-content: center;
   gap: var(--space-2);
   padding: 0 var(--space-5);
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   border-radius: var(--radius-control);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  letter-spacing: .04em;
+  font-family: var(--font-condensed);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: .12em;
   text-transform: uppercase;
   white-space: nowrap;
   transition:
@@ -21,12 +22,13 @@
 .primary {
   border-color: var(--accent);
   background: var(--accent);
+  box-shadow: var(--accent-glow);
   color: var(--accent-foreground);
 }
 
 .secondary {
-  border-color: var(--border-strong);
-  color: var(--foreground);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -36,6 +38,6 @@
   }
 
   .secondary:hover {
-    border-color: var(--foreground);
+    background: var(--accent-subtle);
   }
 }

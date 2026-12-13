@@ -61,6 +61,7 @@ function App() {
   return (
     <div className={styles.shell}>
       <div className="gridlines" aria-hidden="true" />
+      <div className="scanlines" aria-hidden="true" />
       <ScrollToTop />
       <SiteNav />
       <main className={styles.main}>

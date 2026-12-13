@@ -7,18 +7,20 @@
    the component's own rule, whichever stylesheet loads last.
    ============================================================ */
 
-/* ---------- Buttons: the accent fills the one primary action ---------- */
+/* ---------- Buttons: square, condensed caps, the primary one glows ---------- */
 
 :root :is(.button__primary, .site-header__primary, .hero-content__primary) {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-foreground);
+  box-shadow: var(--accent-glow);
 }
 
 :root :is(.button__button, .site-header__action, .hero-content__action) {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  letter-spacing: .04em;
+  border-radius: 0;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
 
@@ -40,10 +42,10 @@
   }
 }
 
-/* ---------- Header and footer: black bars with a hairline ---------- */
+/* ---------- Header and footer: black bars under an orange rule ---------- */
 
 :root .site-header__header {
-  border-bottom-color: var(--border);
+  border-bottom: 2px solid var(--accent);
   background: color-mix(in oklab, var(--background) 86%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -54,10 +56,13 @@
 }
 
 :root .site-header__navItem {
-  font-weight: 400;
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  letter-spacing: .1em;
 }
 
 :root .site-footer__footer {
+  border-top: 0;
   background: var(--background);
 }
 
@@ -119,11 +124,13 @@
   display: none;
 }
 
-/* Footer column titles are h2s but small, and pixel type blurs at that size,
-   so they keep the text face. */
+/* Footer column titles are small h2s: panel-title caps, not display size. */
 :root .site-footer__footer :is(h2, h3) {
-  font-family: var(--font-body);
-  font-weight: 500;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 /* Footer: SiteFoot draws its own bottom bar with the profile logos, which

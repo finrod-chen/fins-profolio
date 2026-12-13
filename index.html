@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logos/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#060405" />
     <meta name="color-scheme" content="dark" />
     <!-- Title, description, canonical and Open Graph tags come from each
          page's <Seo> (src/components/Seo.tsx); scripts/prerender.mjs bakes
@@ -31,16 +31,21 @@
     ></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Geist for text, Geist Mono for labels and code, Noto Sans TC for the CJK
-         glyphs neither carries. The pixel display faces are self-hosted (public/fonts). -->
+    <!-- Geist for text, Geist Mono for code, Noto Sans TC for the CJK glyphs
+         neither carries. Display type is Barlow Condensed (Latin) over Noto
+         Serif TC (中文, which Google serves in unicode-range slices, so a page
+         only pulls the characters it shows); labels are Share Tech Mono. -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@700;900&family=Share+Tech+Mono&display=swap"
     />
-    <link rel="preload" href="/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // Lets CSS hide scroll-reveal content only when script is running.
       document.documentElement.classList.add("js");
+      // The scan-line switch in the footer (FxSwitch), applied before paint.
+      try {
+        if (localStorage.getItem("fx") === "off") document.documentElement.dataset.fx = "off";
+      } catch {}
     </script>
   </head>
   <body>

@@ -4,8 +4,7 @@
   object-fit: cover;
 }
 
-/* Motion for a card's hover effect. Only the transition lives here, since the
-   trigger is the open card's hover, and that style belongs to WorkDeck. */
+/* Motion for the Long Cat cover's hover stretch (set where the cover is used). */
 @media (prefers-reduced-motion: no-preference) {
   .image[data-effect="stretch"] {
     transition: transform var(--duration-considered) var(--ease-standard);
@@ -35,4 +34,18 @@
   font-size: var(--text-sm);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* A thumbnail is too small for the title card's padding and type. */
+.fallback[data-size="thumb"] {
+  padding: var(--space-2);
+}
+
+.fallback[data-size="thumb"] .fallbackTitle {
+  font-size: var(--text-xs);
+  line-height: 1.2;
+}
+
+.fallback[data-size="thumb"] .fallbackMeta {
+  display: none;
 }

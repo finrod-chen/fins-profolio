@@ -14,16 +14,19 @@ import styles from "./WorkCover.module.css";
 export function WorkCover({
   project,
   priority = false,
+  size = "full",
 }: {
   project: Project;
   priority?: boolean;
+  /** "thumb" is the small picture in a row of the home page's works table. */
+  size?: "full" | "thumb";
 }) {
   const src = project.screenshot ?? project.ogImage;
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
     return (
-      <div className={styles.fallback}>
+      <div className={styles.fallback} data-size={size}>
         <span className={styles.fallbackTitle} data-pixel="">
           {project.title}
         </span>
@@ -37,7 +40,7 @@ export function WorkCover({
       className={styles.image}
       src={src}
       data-effect={project.hoverEffect}
-      alt={`${project.title} 的網站預覽`}
+      alt={size === "thumb" ? "" : `${project.title} 的網站預覽`}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       onError={() => setFailed(true)}
