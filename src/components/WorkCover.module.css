@@ -4,6 +4,18 @@
   object-fit: cover;
 }
 
+/*
+ * A thumbnail shows the whole picture, scaled down to fit its frame. The
+ * frame sets the size and the image is pinned to it, because Safari can
+ * resolve height: 100% inside a table cell against the row and then zoom
+ * the picture in.
+ */
+.image[data-size="thumb"] {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+
 /* Motion for the Long Cat cover's hover stretch (set where the cover is used). */
 @media (prefers-reduced-motion: no-preference) {
   .image[data-effect="stretch"] {
