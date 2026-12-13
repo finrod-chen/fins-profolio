@@ -40,6 +40,7 @@ export function WorkCover({
       className={styles.image}
       src={src}
       data-effect={project.hoverEffect}
+      data-size={size}
       alt={size === "thumb" ? "" : `${project.title} 的網站預覽`}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
