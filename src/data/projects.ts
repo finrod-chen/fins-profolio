@@ -22,6 +22,34 @@ function itThreatsCount(): string {
  */
 export const projects: Project[] = [
   {
+    id: "mouse-rocket-escape",
+    title: "啾啾火箭大逃亡",
+    tagline: "先放好箭頭再按開始：把每一隻老鼠送進火箭，別讓大嘴貓吃掉。",
+    description:
+      "啾啾火箭大逃亡（Mouse Rocket Escape）是一款 50 關的網頁益智遊戲。每關給定方向與數量固定的箭頭，先佈置在格子上，再按「開始」讓老鼠從洞口跑出來：老鼠直線奔跑、撞牆右轉，踩到箭頭就轉向；貓的走法一樣，碰到老鼠就吃掉。全部老鼠進了火箭才算過關，有老鼠被吃、貓衝進火箭或老鼠繞圈進不去都算失敗。關卡分簡單、中等、困難三段，介面可切換繁體中文與英文。",
+    url: "https://mouse-rocket-escape.pages.dev",
+    linkLabel: "前往 mouse-rocket-escape.pages.dev（網頁益智遊戲）",
+    ogImage: "https://mouse-rocket-escape.pages.dev/og-image.png",
+    year: "2026",
+    role: "Design + Build",
+    stack: ["HTML5", "JavaScript", "Cloudflare Pages"],
+    category: "Web",
+    status: "live",
+    featured: true,
+    notes: [
+      { kind: "p", text: "這是一款沒有時間壓力的益智遊戲：先看清楚洞口、火箭和貓的位置與方向，用本關給的箭頭佈置好路線，想好了才按開始。失敗或按停止回到佈置時，箭頭會留在原地，只要找出剛才哪裡出錯，微調一支箭頭再試一次。" },
+      { kind: "p", text: "箭頭對貓一樣有效，貓也踩不壞，所以每一關除了替老鼠鋪路，也要想辦法把貓引開。關卡從只有老鼠、一支箭頭的第 1 關「初次逃亡」開始，第 7 關貓咪登場，到第 50 關「最終大逃亡」已經是 20 隻老鼠對上 3 隻貓。" },
+      { kind: "ul", items: [
+        "50 關分三段：簡單 1 到 15 關、中等 16 到 30 關、困難 31 到 50 關；每段的第一關一開始就能玩，其餘要先通過同難度的上一關",
+        "每張關卡卡片先列出老鼠數、貓數與可用的箭頭（例如 ↑×2、←×1），只能用給的這些",
+        "手機：選好方向後點格子放箭頭，點已放的箭頭收回，也可以拖曳移動",
+        "電腦：滑鼠點放、右鍵收回，方向鍵或 WASD 選方向，空白鍵開始與停止，R 回到佈置，1、2、3 切換速度，M 靜音",
+        "介面可切換繁體中文與英文，有獨立的靜音按鈕與玩法說明",
+      ]},
+      { kind: "p", text: "玩法的原型是 SEGA 在 1999 年於 Dreamcast 推出的益智遊戲 ChuChu Rocket!：放箭頭引導老鼠進火箭，同時躲開貓。" },
+    ],
+  },
+  {
     id: "buywithwhy",
     title: "敗有理",
     tagline: "「買之前，先搞懂。」：先弄清楚要確認什麼，再決定買不買。",
